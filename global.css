@@ -1,0 +1,21 @@
+*{
+  margin: 0; padding: 0; box-sizing: border-box;
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+:root {
+    --bg-ocean: #629BFF;
+    --seal-color: #f1c40f;
+    --orca-color: #e74c3c;
+  }
+.container-bg{
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hidden-anim {
+    opacity: 0 !important;
+    transform: translateY(50px) !important;
+  }

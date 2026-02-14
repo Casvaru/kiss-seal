@@ -1,0 +1,14 @@
+---
+import style from './game.module.css';
+---
+<div class={style.container}>
+    <div id="warningSign" class={style.warningSign} style="display: none;">¡¡Cuiidadooo!!</div>
+    <div id="orca" class={style.orca} style="display: none;"><img src="/orca.png" alt="Orca"></div>
+    
+    <div id="containerSeal" class={style.containerSeal}>
+      <div class={style.sealMai}><img id="sealMaiImg" src="/seal-mai.png" alt="Mai"></div>
+      <div class={style.sealOmi}><img id="sealOmiImg" src="/seal-omi.png" alt="Omi"></div>
+    </div>
+    
+    <div class={style.score}>Puntos: <span id="score">0</span></div>
+</div>

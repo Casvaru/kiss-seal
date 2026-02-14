@@ -1,0 +1,89 @@
+.container{
+  background: var(--bg-ocean);
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+.score{
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  font-size: 1.5rem;
+  color: white;
+  font-weight: bold;
+  user-select: none;
+}
+.warningSign{
+  font-size: 3rem;
+  font-weight: bold;
+  animation: blink 1s infinite;
+  color: white;
+}
+.orca{
+  width: 15%;
+}
+.orca img{
+  width: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+.containerSeal{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  user-select: none;
+}
+.sealMai{
+  width: 20%;
+  background-color: var(--seal-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: wave 1.5s infinite linear;
+}
+.sealMai img{
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+.sealOmi{
+  width: 20%;
+  background-color: var(--seal-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: wave 1.5s infinite linear;
+}
+.sealOmi img{
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+@keyframes blink {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes wave{
+  0% { transform: translateY(0); }
+  50% { transform: translateY(10px); }
+  100% { transform: translateY(0); }
+}
+
+@media (width <= 600px) {
+  .orca{
+    width: 30%;
+  }
+  .sealMai, .sealOmi{
+    width: 40%;
+  }
+}

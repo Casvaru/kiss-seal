@@ -1,0 +1,139 @@
+---
+import Welcome from './welcome/welcome.astro';
+import Game from './game/game.astro';
+import Congratulations from './congratulations/congratulations.astro';
+---
+<div class="container-bg">
+  <Congratulations />
+  <Welcome />
+  <Congratulations />
+  <Game />
+</div>
+
+<script>
+  const states = { START: 'START', SAFE: 'SAFE', WARNING: 'WARNING', DANGER: 'DANGER', GAME_OVER: 'GAME_OVER' };
+
+  let currentState = states.START;
+  let score = 0;
+  let isPressing = false;
+  let scoreInterval;
+  let orcaTimer;
+
+  // Elementos del DOM
+  const welcomeScreen = document.querySelector('[class*="welcome"]'); // Selecciona tu componente welcome
+  const warningSign = document.getElementById('warningSign');
+  const orca = document.getElementById('orca');
+  const containerSeal = document.getElementById('containerSeal');
+  const sealMaiImg = document.getElementById('sealMaiImg');
+  const sealOmiImg = document.getElementById('sealOmiImg');
+  const scoreDisplay = document.getElementById('score');
+
+  function startGame() {
+    currentState = states.SAFE;
+    if(welcomeScreen) welcomeScreen.style.display = 'none';
+    scheduleOrca();
+  }
+
+  function handlePressStart(e) {
+    // Evitar comportamientos raros en móviles
+    containerSeal.style.opacity = '1';
+    if(e.type === 'touchstart') e.preventDefault(); 
+    
+    if (currentState === states.START) startGame();
+    if (currentState === states.GAME_OVER) return;
+
+    isPressing = true;
+    
+    // Cambiar imágenes y quitar el gap
+    sealMaiImg.src = '/seal-mai-kiss.png';
+    sealOmiImg.src = '/seal-omi-kiss.png';
+    containerSeal.style.gap = '0px';
+
+    // Si la orca está afuera y se besan, pierden
+    if (currentState === states.DANGER) {
+      triggerGameOver();
+      return;
+    }
+
+    // Empezar a sumar puntos (1 punto cada 100ms)
+    scoreInterval = setInterval(() => {
+      if (isPressing && currentState !== states.DANGER && currentState !== states.GAME_OVER) {
+        score++;
+        scoreDisplay.innerText = score;
+        if (score >= 200) triggerWin();
+      }
+    }, 100);
+  }
+
+  function handlePressEnd() {
+    isPressing = false;
+    clearInterval(scoreInterval);
+
+    // Volver a la normalidad
+    sealMaiImg.src = '/seal-mai.png';
+    sealOmiImg.src = '/seal-omi.png';
+    containerSeal.style.gap = '10px';
+    
+    setTimeout(() => { containerSeal.style.opacity = '0'; }, 1000); 
+  }
+
+  // Lógica de la Orca
+  function scheduleOrca() {
+    if (currentState === states.GAME_OVER) return;
+    // La orca aparece aleatoriamente entre 2 y 5 segundos
+    const randomTime = Math.floor(Math.random() * 3000) + 2000;
+    orcaTimer = setTimeout(showWarning, randomTime);
+  }
+
+  function showWarning() {
+    if (currentState === states.GAME_OVER) return;
+    currentState = states.WARNING;
+    warningSign.style.display = 'block';
+
+    // 1.5 segundos de advertencia antes de que salga la orca
+    setTimeout(showOrca, 1500);
+  }
+
+  function showOrca() {
+    if (currentState === states.GAME_OVER) return;
+    currentState = states.DANGER;
+    warningSign.style.display = 'none';
+    orca.style.display = 'block';
+
+    if (isPressing) {
+      triggerGameOver();
+    } else {
+      // Si no están besándose, la orca se va después de 2 segundos
+      setTimeout(hideOrca, 2000);
+    }
+  }
+
+  function hideOrca() {
+    if (currentState === states.GAME_OVER) return;
+    currentState = states.SAFE;
+    orca.style.display = 'none';
+    scheduleOrca();
+  }
+
+  // Finales del juego
+  function triggerGameOver() {
+    currentState = states.GAME_OVER;
+    clearInterval(scoreInterval);
+    clearTimeout(orcaTimer);
+    alert('¡Cuidado! La orca los descubrió. Puntuación: ' + score);
+    location.reload(); // Recarga la página para volver a intentar
+  }
+
+  function triggerWin() {
+    currentState = states.GAME_OVER;
+    clearInterval(scoreInterval);
+    clearTimeout(orcaTimer);
+    document.getElementById('congratsScreen').style.display = 'flex';
+  }
+
+  // Listeners para Mouse y Touch (Móviles)
+  window.addEventListener('mousedown', handlePressStart);
+  window.addEventListener('mouseup', handlePressEnd);
+  window.addEventListener('touchstart', handlePressStart, { passive: false });
+  window.addEventListener('touchend', handlePressEnd);
+</script>

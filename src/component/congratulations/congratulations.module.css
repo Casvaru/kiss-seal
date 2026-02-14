@@ -1,0 +1,39 @@
+.container {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 192, 203, 0.9);
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 50;
+  backdrop-filter: blur(10px);
+  gap: 20px;
+  z-index: 20;
+}
+.title {
+  font-family: "Jersey 10", sans-serif;
+  font-size: 4rem;
+  color: #d32f2f;
+  animation: bounce 1s infinite;
+}
+.subtitle {
+  font-family: monospace;
+  font-size: 1.5rem;
+  color: #333;
+}
+.hearts { font-size: 3rem; }
+.btn {
+  padding: 10px 20px;
+  background: #d32f2f;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  font-family: monospace;
+}
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}

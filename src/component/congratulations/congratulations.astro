@@ -1,0 +1,19 @@
+---
+import style from './congratulations.module.css';
+---
+
+<div id="congratsScreen" class={`${style.container} hidden`}>
+  <h1 class={style.title}>¡Ganaste mi amor! ❤️</h1>
+  <p class={style.subtitle}>Eres la mejor foca del mundo.</p>
+  <div class={style.hearts}>💖 🦭 💖</div>
+  <button id="btnRestart" class={style.btn}>Jugar de nuevo</button>
+</div>
+
+<script>
+  const btnRestart = document.getElementById('btnRestart');
+
+  btnRestart.addEventListener('click', () => {
+    location.reload();
+  });
+
+</script>
