@@ -11,10 +11,33 @@ import SealGame from '../component/sealGame.astro';
 		<title>seal kiss game</title>
 		<link rel="stylesheet" href="./global.css">
 		<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 	</head>
 	<body>
 		<SealGame />
 	</body>
+	<style>
+		*{
+  margin: 0; padding: 0; box-sizing: border-box;
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+:root {
+    --bg-ocean: #629BFF;
+    --seal-color: #f1c40f;
+    --orca-color: #e74c3c;
+  }
+.container-bg{
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hidden-anim {
+    opacity: 0 !important;
+    transform: translateY(50px) !important;
+  }
+	</style>
 </html>
