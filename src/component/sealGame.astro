@@ -34,11 +34,21 @@ import Congratulations from './congratulations/congratulations.astro';
     scheduleOrca();
   }
 
+  let hideTimeout; 
+
   function handlePressStart(e) {
-    // Evitar comportamientos raros en móviles
-    containerSeal.style.opacity = '1';
     if(e.type === 'touchstart') e.preventDefault(); 
     
+    // --- LÓGICA DE CORRECCIÓN INICIO ---
+    // Si había una orden pendiente de ocultar las focas, ¡cancélala!
+    if (hideTimeout) {
+      clearTimeout(hideTimeout);
+      hideTimeout = null;
+    }
+    // Aseguramos que se vean inmediatamente
+    containerSeal.style.opacity = '1';
+    // --- LÓGICA DE CORRECCIÓN FIN ---
+
     if (currentState === states.START) startGame();
     if (currentState === states.GAME_OVER) return;
 
@@ -55,7 +65,7 @@ import Congratulations from './congratulations/congratulations.astro';
       return;
     }
 
-    // Empezar a sumar puntos (1 punto cada 100ms)
+    // Empezar a sumar puntos
     scoreInterval = setInterval(() => {
       if (isPressing && currentState !== states.DANGER && currentState !== states.GAME_OVER) {
         score++;
@@ -74,7 +84,13 @@ import Congratulations from './congratulations/congratulations.astro';
     sealOmiImg.src = '/seal-omi.png';
     containerSeal.style.gap = '10px';
     
-    setTimeout(() => { containerSeal.style.opacity = '0'; }, 1000); 
+    // Guardamos el ID del timeout en la variable
+    hideTimeout = setTimeout(() => { 
+        // Doble seguridad: solo ocultar si NO está presionando actualmente
+        if (!isPressing) {
+            containerSeal.style.opacity = '0'; 
+        }
+    }, 500); 
   }
 
   // Lógica de la Orca
